@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import ReportCard from './ReportCard';
 import { DashboardReport } from './mockDashboardData';
 
@@ -19,7 +20,6 @@ export default function ReportsList({ reports, onSelectReport }: ReportsListProp
 
   return (
     <div className="bg-bg-card rounded-xl border border-border shadow-soft h-full flex flex-col">
-      {/* Header */}
       <div className="p-4 border-b border-border">
         <div className="flex items-center justify-between">
           <h3 className="font-semibold text-text-primary">Recent Reports</h3>
@@ -29,7 +29,6 @@ export default function ReportsList({ reports, onSelectReport }: ReportsListProp
         </div>
       </div>
 
-      {/* List */}
       <div className="flex-1 overflow-y-auto p-4 space-y-3 max-h-[500px]">
         {reports.map((report) => (
           <ReportCard
@@ -41,10 +40,9 @@ export default function ReportsList({ reports, onSelectReport }: ReportsListProp
         ))}
       </div>
 
-      {/* Footer */}
       <div className="p-4 border-t border-border">
-        <button className="w-full text-center text-sm text-primary font-medium hover:underline">
-          View All Reports →
+        <button className="w-full flex items-center justify-center gap-1 text-sm text-primary font-medium hover:underline">
+          View All Reports <ArrowRight className="w-4 h-4" />
         </button>
       </div>
     </div>

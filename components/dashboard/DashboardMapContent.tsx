@@ -2,6 +2,7 @@
 
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import { MapPin, Clock } from 'lucide-react';
 import { DashboardReport } from './mockDashboardData';
 import Badge from '@/components/ui/Badge';
 
@@ -56,11 +57,11 @@ export default function DashboardMapContent({ reports }: DashboardMapContentProp
                   {report.riskLevel.toUpperCase()}
                 </Badge>
               </div>
-              <p className="text-xs text-text-muted mb-1">
-                📍 {report.location}
+              <p className="text-xs text-text-muted mb-1 flex items-center gap-1">
+                <MapPin className="w-3 h-3" /> {report.location}
               </p>
-              <p className="text-xs text-text-muted">
-                🕐 {report.time}
+              <p className="text-xs text-text-muted flex items-center gap-1">
+                <Clock className="w-3 h-3" /> {report.time}
               </p>
             </div>
           </Popup>

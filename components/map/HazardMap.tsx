@@ -2,6 +2,7 @@
 
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import { Clock } from 'lucide-react';
 import { HazardData } from './mockHazardData';
 import MapLegend from './MapLegend';
 import Badge from '@/components/ui/Badge';
@@ -61,8 +62,8 @@ export default function HazardMap({ hazards }: HazardMapProps) {
                 <p className="text-sm text-text-muted mb-2">
                   {hazard.shortSummary}
                 </p>
-                <p className="text-xs text-text-muted">
-                  🕐 {hazard.time}
+                <p className="text-xs text-text-muted flex items-center gap-1">
+                  <Clock className="w-3 h-3" /> {hazard.time}
                 </p>
               </div>
             </Popup>

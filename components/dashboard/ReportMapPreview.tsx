@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { MapPin } from 'lucide-react';
 import Card, { CardBody } from '@/components/ui/Card';
 import Loader from '@/components/ui/Loader';
 
@@ -24,20 +25,14 @@ export default function ReportMapPreview({ lat, lng, locationText }: ReportMapPr
     <Card>
       <CardBody className="p-4">
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-lg">📍</span>
+          <MapPin className="w-5 h-5 text-danger" />
           <h3 className="font-semibold text-text-primary">Location</h3>
         </div>
-        
         <div className="rounded-xl overflow-hidden border border-border mb-3">
           <MapContent lat={lat} lng={lng} />
         </div>
-        
-        <p className="text-sm text-text-muted">
-          {locationText}
-        </p>
-        <p className="text-xs text-text-muted mt-1">
-          Coordinates: {lat.toFixed(4)}, {lng.toFixed(4)}
-        </p>
+        <p className="text-sm text-text-muted">{locationText}</p>
+        <p className="text-xs text-text-muted mt-1">Coordinates: {lat.toFixed(4)}, {lng.toFixed(4)}</p>
       </CardBody>
     </Card>
   );

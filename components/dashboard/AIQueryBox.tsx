@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Bot, Search } from 'lucide-react';
 import Button from '@/components/ui/Button';
 
 export default function AIQueryBox() {
@@ -10,9 +11,7 @@ export default function AIQueryBox() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim()) return;
-    
     setIsLoading(true);
-    // Simulate AI processing
     setTimeout(() => {
       setIsLoading(false);
       setQuery('');
@@ -22,7 +21,7 @@ export default function AIQueryBox() {
   return (
     <form onSubmit={handleSubmit} className="flex gap-3">
       <div className="flex-1 relative">
-        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg">🤖</span>
+        <Bot className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary" />
         <input
           type="text"
           value={query}
@@ -32,14 +31,9 @@ export default function AIQueryBox() {
           disabled={isLoading}
         />
       </div>
-      <Button
-        type="submit"
-        variant="primary"
-        size="md"
-        isLoading={isLoading}
-        disabled={isLoading || !query.trim()}
-      >
-        {isLoading ? 'Analyzing...' : 'Ask AI'}
+      <Button type="submit" variant="primary" size="md" isLoading={isLoading} disabled={isLoading || !query.trim()}>
+        <Search className="w-4 h-4" />
+        <span className="hidden sm:inline">Ask AI</span>
       </Button>
     </form>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { Radio } from 'lucide-react';
 import Loader from '@/components/ui/Loader';
 import { DashboardReport } from './mockDashboardData';
 
@@ -20,16 +21,13 @@ interface DashboardMapProps {
 export default function DashboardMap({ reports }: DashboardMapProps) {
   return (
     <div className="bg-bg-card rounded-xl border border-border shadow-soft overflow-hidden">
-      {/* Header */}
       <div className="p-4 border-b border-border flex items-center justify-between">
         <h3 className="font-semibold text-text-primary">Live Risk Map</h3>
         <span className="flex items-center gap-1.5 text-xs text-emerald-600">
-          <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+          <Radio className="w-3 h-3 animate-pulse" />
           Live
         </span>
       </div>
-
-      {/* Map */}
       <div className="h-[350px]">
         <MapContent reports={reports} />
       </div>

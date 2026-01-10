@@ -6,7 +6,7 @@ export default function LandingPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-teal-50">
+      <section className="relative overflow-hidden bg-linear-to-br from-sky-50 via-white to-teal-50">
         <div className="container-main py-16 md:py-24 lg:py-32">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-center lg:text-left">
@@ -325,15 +325,10 @@ export default function LandingPage() {
           <p className="text-white/80 max-w-2xl mx-auto mb-8">
             Join thousands of citizens and authorities working together for safer coastal communities.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex justify-center">
             <Link href="/report">
               <Button variant="secondary" size="lg" className="bg-white text-primary hover:bg-slate-100">
                 Report Hazard Now
-              </Button>
-            </Link>
-            <Link href="/authority/dashboard">
-              <Button variant="outline" size="lg" className="border-white text-white hover:bg-white/10">
-                Authority Dashboard Demo
               </Button>
             </Link>
           </div>

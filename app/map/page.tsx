@@ -2,11 +2,11 @@
 
 import { useState, useMemo } from 'react';
 import dynamic from 'next/dynamic';
+import { Map, MapPin, RefreshCw, Bot } from 'lucide-react';
 import MapFilters from '@/components/map/MapFilters';
 import { mockHazards } from '@/components/map/mockHazardData';
 import Loader from '@/components/ui/Loader';
 
-// Dynamic import to avoid SSR issues with Leaflet
 const HazardMap = dynamic(() => import('@/components/map/HazardMap'), {
   ssr: false,
   loading: () => (
@@ -28,55 +28,27 @@ export default function MapPage() {
     });
   }, [hazardType, riskLevel]);
 
-  const handleReset = () => {
-    setHazardType('');
-    setRiskLevel('');
-  };
-
   return (
     <section className="py-8 md:py-12">
       <div className="container-main">
-        {/* Header */}
         <div className="text-center mb-8">
           <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <span className="text-3xl">🗺️</span>
+            <Map className="w-8 h-8 text-primary" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-text-primary mb-3">
-            Public Safety Map
-          </h1>
-          <p className="text-text-muted max-w-md mx-auto">
-            View reported coastal hazards near you. Stay informed and stay safe.
-          </p>
+          <h1 className="text-3xl md:text-4xl font-bold text-text-primary mb-3">Public Safety Map</h1>
+          <p className="text-text-muted max-w-md mx-auto">View reported coastal hazards near you. Stay informed and stay safe.</p>
         </div>
 
-        {/* Filters */}
         <div className="mb-6">
-          <MapFilters
-            hazardType={hazardType}
-            riskLevel={riskLevel}
-            onHazardTypeChange={setHazardType}
-            onRiskLevelChange={setRiskLevel}
-            onReset={handleReset}
-          />
+          <MapFilters hazardType={hazardType} riskLevel={riskLevel} onHazardTypeChange={setHazardType} onRiskLevelChange={setRiskLevel} onReset={() => { setHazardType(''); setRiskLevel(''); }} />
         </div>
 
-        {/* Map */}
         <HazardMap hazards={filteredHazards} />
 
-        {/* Info */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-sm text-text-muted">
-          <div className="flex items-center gap-2">
-            <span className="text-secondary">📍</span>
-            <span>Click markers for details</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-secondary">🔄</span>
-            <span>Data updates in real-time</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-secondary">🤖</span>
-            <span>AI-verified reports</span>
-          </div>
+          <div className="flex items-center gap-2"><MapPin className="w-4 h-4 text-secondary" /><span>Click markers for details</span></div>
+          <div className="flex items-center gap-2"><RefreshCw className="w-4 h-4 text-secondary" /><span>Data updates in real-time</span></div>
+          <div className="flex items-center gap-2"><Bot className="w-4 h-4 text-secondary" /><span>AI-verified reports</span></div>
         </div>
       </div>
     </section>

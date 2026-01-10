@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
+import { CheckCircle, XCircle, AlertTriangle, Info } from 'lucide-react';
+import { LucideIcon } from 'lucide-react';
 
 type ToastType = 'success' | 'error' | 'warning' | 'info';
 
@@ -12,26 +14,26 @@ interface ToastProps {
   onClose: (id: string) => void;
 }
 
-const typeStyles: Record<ToastType, { bg: string; icon: string; border: string }> = {
+const typeStyles: Record<ToastType, { bg: string; border: string; Icon: LucideIcon }> = {
   success: {
     bg: 'bg-emerald-50',
     border: 'border-emerald-200',
-    icon: '✓',
+    Icon: CheckCircle,
   },
   error: {
     bg: 'bg-red-50',
     border: 'border-red-200',
-    icon: '✕',
+    Icon: XCircle,
   },
   warning: {
     bg: 'bg-orange-50',
     border: 'border-orange-200',
-    icon: '⚠',
+    Icon: AlertTriangle,
   },
   info: {
     bg: 'bg-sky-50',
     border: 'border-sky-200',
-    icon: 'ℹ',
+    Icon: Info,
   },
 };
 
@@ -73,7 +75,7 @@ export default function Toast({ id, type, message, duration = 4000, onClose }: T
       `}
       role="alert"
     >
-      <span className={`text-lg ${typeTextColors[type]}`}>{styles.icon}</span>
+      <styles.Icon className={`w-5 h-5 ${typeTextColors[type]}`} />
       <p className={`flex-1 text-sm font-medium ${typeTextColors[type]}`}>{message}</p>
       <button
         onClick={handleClose}
