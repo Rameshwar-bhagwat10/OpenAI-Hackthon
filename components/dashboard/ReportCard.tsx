@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import Badge from '@/components/ui/Badge';
 import { DashboardReport } from './mockDashboardData';
 
@@ -17,17 +18,18 @@ const riskBadgeVariant: Record<string, 'safe' | 'warning' | 'danger'> = {
 
 export default function ReportCard({ report, isSelected, onClick }: ReportCardProps) {
   return (
-    <div
-      onClick={onClick}
-      className={`
-        p-4 rounded-xl border cursor-pointer
-        transition-all duration-200
-        ${isSelected
-          ? 'bg-primary/5 border-primary shadow-sm'
-          : 'bg-bg-card border-border hover:border-primary/50 hover:shadow-sm'
-        }
-      `}
-    >
+    <Link href={`/authority/reports/${report.id}`}>
+      <div
+        onClick={onClick}
+        className={`
+          p-4 rounded-xl border cursor-pointer
+          transition-all duration-200
+          ${isSelected
+            ? 'bg-primary/5 border-primary shadow-sm'
+            : 'bg-bg-card border-border hover:border-primary/50 hover:shadow-sm'
+          }
+        `}
+      >
       <div className="flex items-start justify-between gap-2 mb-2">
         <span className="font-semibold text-text-primary">{report.hazardType}</span>
         <Badge variant={riskBadgeVariant[report.riskLevel]} size="sm">
@@ -49,6 +51,7 @@ export default function ReportCard({ report, isSelected, onClick }: ReportCardPr
           {report.time}
         </span>
       </div>
-    </div>
+      </div>
+    </Link>
   );
 }
